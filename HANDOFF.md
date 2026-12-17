@@ -142,7 +142,7 @@ paths.
   and fur are production systems.
 - Walking, sprinting, surfing, swimming, collision-aware flight, and timed Fly
   cooldown are implemented.
-- Space casts Fly; Ctrl descends at 7 m/s, Ctrl+Shift descends at 26 m/s, and
+- Space casts Fly; Z descends at 7 m/s, Z+Shift descends at 26 m/s, and
   expired high-altitude flight accelerates into a capped 24 m/s fall. Airborne
   movement is faster and the avatar leans into forward flight.
 - Avatar export, inspection, replacement, Mixamo, and editor plans are documented

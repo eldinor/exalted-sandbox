@@ -135,7 +135,7 @@ Validation: production build, four unit tests and five WebGPU browser tests pass
 - [x] Add nearby waterfall droplets and mist from steep blue river triangles using the shared particle pool, capped at twelve sites within 75 m.
 - [ ] Inspect the rendered river and author separate free-falling waterfall sheets where needed; add underwater rendering and scene refraction.
 
-- [x] Add Space-triggered Fly: fifteen-second flight, hold Space to rise, Ctrl to descend, automatic landing and five-second cooldown, with wind ribbons and a status indicator. Verified with unit tests and production build; no Playwright run.
+- [x] Add Space-triggered Fly: fifteen-second flight, hold Space to rise, Z to descend, automatic landing and five-second cooldown, with wind ribbons and a status indicator. Verified with unit tests and production build; no Playwright run.
 
 - The supplied visual terrain has approximately 4 m spacing and 328,536 triangles. Grounding now follows that visible surface, not the unavailable finer collision/analytic surface.
 - Terrain grounding and static prop collision are separate. Props use approximate vertical cylinders with a swept avatar footprint. Flight can land on their flat tops; detailed rock-top geometry, walking slope limits and dynamic rigid bodies are not implemented. Swimming currently supports the lake surface, with no diving.

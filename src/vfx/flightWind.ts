@@ -63,7 +63,7 @@ export class FlightWind {
         this.hud=document.createElement('aside');
         this.hud.id='flight-hud';
         this.hud.setAttribute('aria-label','Fly spell');
-        this.hud.innerHTML='<strong>SPACE · Fly</strong><span></span><progress max="1" value="1" aria-label="Flight time or cooldown"></progress><small>Hold Space to rise · Ctrl to descend</small>';
+        this.hud.innerHTML='<strong>SPACE · Fly</strong><span></span><progress max="1" value="1" aria-label="Flight time or cooldown"></progress><small>Hold Space to rise · Z to descend</small>';
         this.label=this.hud.querySelector<HTMLSpanElement>('span')!;
         this.bar=this.hud.querySelector<HTMLProgressElement>('progress')!;
         this.tip=this.hud.querySelector<HTMLElement>('small')!;
@@ -98,7 +98,7 @@ export class FlightWind {
         }
         const label=f.active ? (f.remaining>0 ? `Flying · ${f.remaining.toFixed(1)}s` : 'Landing…') : f.cooldown>0 ? `Cooldown · ${Math.ceil(f.cooldown)}s` : 'Ready';
         if(this.label.textContent!==label)this.label.textContent=label;
-        const tip=ch.swimming.active ? 'WASD swim · Shift faster · Space fly' : 'Hold Space to rise · Ctrl to descend';
+        const tip=ch.swimming.active ? 'WASD swim · Shift faster · Space fly' : 'Hold Space to rise · Z to descend';
         if(this.tip.textContent!==tip)this.tip.textContent=tip;
         this.bar.value=f.active ? f.remaining/FLIGHT_DURATION : 1-f.cooldown/FLIGHT_COOLDOWN;
     }

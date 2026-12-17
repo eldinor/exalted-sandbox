@@ -1,5 +1,17 @@
 # Exalted Current Work
 
+## Flight descent on Z, 17 December 2026
+
+Flight descent now uses physical KeyZ, with Z+Shift retaining rapid descent.
+Ctrl is no longer a held flight control, avoiding accidental Ctrl+W tab closure
+when steering forward. Help, flight HUD and current control documentation use Z.
+Ctrl+P / Ctrl+Shift+P map captures, Ctrl+I Inspector and ordinary copy shortcuts
+remain available. Descent speed, landing, cooldown and frame order are unchanged.
+Regression coverage checks Z+W, Z+Shift, release/reset/focus handling and the
+absence of Ctrl descent while preserving map screenshot shortcuts.
+Typecheck and all 196 Node tests pass. No production build or browser gameplay
+verification was run for this input change.
+
 ## Technical requirements, 9 November 2026
 
 [TECH_REQS.md](TECH_REQS.md) documents runtime/software constraints, provisional

@@ -67,3 +67,54 @@ test('surf works over the canvas without pointer lock, releases cleanly, and lea
         names.forEach((name, i) => { const descriptor = previous[i]; if (descriptor) Object.defineProperty(globalThis, name, descriptor); else Reflect.deleteProperty(globalThis, name); });
     }
 });
+
+test('Z descends with forward movement and Shift; Ctrl does not descend and focus changes release Z', () => {
+    const names = ['document', 'window', 'Element'] as const;
+    const previous = names.map(name => Object.getOwnPropertyDescriptor(globalThis, name));
+    const canvas = new FakeElement(), ui = new FakeElement(true), windowState = new EventTarget();
+    const doc = Object.assign(new EventTarget(), { activeElement: canvas, pointerLockElement: null as FakeElement | null });
+    let mapCaptures = 0, propCaptures = 0;
+    const key = (type: string, code: string, values: { key?: string; ctrlKey?: boolean; shiftKey?: boolean; repeat?: boolean } = {}, target: EventTarget = canvas) => {
+        const event = new Event(type, { cancelable: true });
+        Object.defineProperty(event, 'target', { value: target });
+        Object.assign(event, { code, key: code, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, repeat: false }, values);
+        windowState.dispatchEvent(event);
+        pollInput();
+        return event;
+    };
+    try {
+        for (const [name, value] of [['document', doc], ['window', windowState], ['Element', FakeElement]] as const) Object.defineProperty(globalThis, name, { configurable: true, value });
+        initInput(canvas as unknown as HTMLCanvasElement, { onMapScreenshot: () => { mapCaptures++; }, onPropMapScreenshot: () => { propCaptures++; } });
+        resetInput(); input.locked = false;
+        key('keydown', 'KeyZ', { key: '\u044f' });
+        assert.equal(input.flyDown, true, 'Use the physical Z position on different keyboard layouts');
+        assert.equal(input.flyUp, false);
+        key('keydown', 'KeyW');
+        assert.equal(input.moveZ, 1); assert.equal(input.flyDown, true, 'Forward flight works while descending');
+        key('keydown', 'ShiftLeft');
+        assert.equal(input.sprint, true); assert.equal(input.flyDown, true, 'Z+Shift requests rapid descent');
+        key('keydown', 'KeyZ', { repeat: true }); assert.equal(input.flyDown, true);
+        key('keyup', 'KeyZ'); assert.equal(input.flyDown, false);
+        key('keydown', 'ControlLeft', { ctrlKey: true }); assert.equal(input.flyDown, false);
+        key('keydown', 'ControlRight', { ctrlKey: true }); assert.equal(input.flyDown, false);
+        key('keydown', 'KeyP', { ctrlKey: true });
+        key('keydown', 'KeyP', { ctrlKey: true, shiftKey: true });
+        assert.equal(mapCaptures, 1); assert.equal(propCaptures, 1, 'Explicit map screenshot shortcuts remain available');
+
+        resetInput();
+        key('keydown', 'KeyZ'); windowState.dispatchEvent(new Event('blur')); pollInput();
+        assert.equal(input.flyDown, false, 'Blur releases descent');
+        key('keydown', 'KeyZ'); resetInput(); pollInput();
+        assert.equal(input.flyDown, false, 'Teleport/UI reset releases descent');
+        doc.pointerLockElement = canvas; doc.dispatchEvent(new Event('pointerlockchange'));
+        key('keydown', 'KeyZ'); assert.equal(input.flyDown, true);
+        doc.pointerLockElement = null; doc.dispatchEvent(new Event('pointerlockchange')); pollInput();
+        assert.equal(input.flyDown, false, 'Unlocking the pointer releases descent');
+        doc.activeElement = ui;
+        key('keydown', 'KeyZ', {}, ui); assert.equal(input.flyDown, false, 'Typing in UI cannot start descent');
+        doc.activeElement = canvas; pollInput(); assert.equal(input.flyDown, false);
+    } finally {
+        resetInput(); input.locked = false;
+        names.forEach((name, i) => { const descriptor = previous[i]; if (descriptor) Object.defineProperty(globalThis, name, descriptor); else Reflect.deleteProperty(globalThis, name); });
+    }
+});

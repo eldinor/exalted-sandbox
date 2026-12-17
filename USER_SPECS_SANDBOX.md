@@ -86,7 +86,7 @@ The acceptance conditions below describe what should be checked.
 | Sprint | Shift |
 | Surf | Hold right mouse button |
 | Start flight / rise | Space / hold Space |
-| Descend while flying | Ctrl |
+| Descend while flying / descend faster | Z / Z + Shift |
 | Rocket jump / flight boost | F |
 | Existing Cube interaction | E when prompted |
 

@@ -282,7 +282,7 @@ export function pollInput(): void {
     input.moving = len > 0.001;
     input.sprint = !!(keys.ShiftLeft || keys.ShiftRight);
     input.flyUp = !!keys.Space;
-    input.flyDown = !!(keys.ControlLeft || keys.ControlRight);
+    input.flyDown = !!keys.KeyZ;
 }
 
 /** Clear per-frame accumulators. Called at the very end of the frame. */

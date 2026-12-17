@@ -28,7 +28,7 @@ export function installControlsHelp(): () => void {
             <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
             <div><dt>Hold right mouse button</dt><dd>Surf</dd></div>
             <div><dt><kbd>Space</kbd></dt><dd>Start flight; hold to rise</dd></div>
-            <div><dt><kbd>Ctrl</kbd></dt><dd>Descend while flying</dd></div>
+            <div><dt><kbd>Z</kbd> / <kbd>Z + Shift</kbd></dt><dd>Descend / descend faster while flying</dd></div>
             <div><dt><kbd>F</kbd></dt><dd>Rocket jump / boost in flight</dd></div>
             <div><dt><kbd>E</kbd></dt><dd>Interact with the Cube to reveal its portal</dd></div>
         </dl><p>Flight lasts up to 15 seconds, with a 5-second cooldown after landing. Walk into the revealed portal to visit the Hall.</p>

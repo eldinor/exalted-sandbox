@@ -52,7 +52,7 @@ test('vertical sweep blocks undersides; steep terrain faces block horizontal fli
     i.flyUp=false;i.moveZ=1;tick(1);
     assert.ok(ch.position.z<=1);assert.ok(ch.position.y<4);
 });
-test('Ctrl+Shift descends much faster and still lands on terrain',()=>{
+test('Z+Shift descends much faster and still lands on terrain',()=>{
     const {flight:f,ch,input:i,tick}=setup();
     i.flyPressed=true;tick(.1);
     ch.position.y=28;ch.velocity.y=0;

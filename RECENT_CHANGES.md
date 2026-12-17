@@ -15,8 +15,8 @@ because the lab remains a supporting performance utility.
 | Hold right mouse button | Surf |
 | `F` | Rocket-jump fire blast |
 | `Space` | Start Fly; while flying, hold to keep rising |
-| `Ctrl` | Descend during Fly |
-| `Ctrl+Shift` | Descend and land very quickly during Fly |
+| `Z` | Descend during Fly |
+| `Z+Shift` | Descend and land very quickly during Fly |
 | `P` | Capture the current postprocessed scene as a PNG |
 | `Ctrl+I` | Toggle the dynamically loaded Babylon Inspector |
 | `F1` or backtick | Toggle the performance/debug overlay |
@@ -40,7 +40,7 @@ because the lab remains a supporting performance utility.
 - Pressing `F` during Fly adds the explosive impulse and VFX without cancelling
   Fly.
 - During Fly, use `WASD` for fast horizontal movement, hold `Space` to rise,
-  `Ctrl` to descend, or `Ctrl+Shift` for a rapid landing.
+  `Z` to descend, or `Z+Shift` for a rapid landing.
 
 ## Recent main-app changes
 
@@ -88,7 +88,7 @@ because the lab remains a supporting performance utility.
 
 - Flight lasts 15 seconds and has a 5-second cooldown after landing.
 - Holding `Space` now continues gaining altitude.
-- `Ctrl` now descends at 7 m/s and `Ctrl+Shift` at 26 m/s during Fly.
+- `Z` descends at 7 m/s and `Z+Shift` at 26 m/s during Fly.
 - When Fly expires at high altitude, the avatar accelerates downward under
   gravity to a 24 m/s terminal speed instead of drifting down slowly.
 - Air movement uses the same fast camera-relative direction controls as the
